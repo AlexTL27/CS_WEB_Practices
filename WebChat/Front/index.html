@@ -8,6 +8,14 @@
 </head>
 <body>
 
+    <div class="contenedor-modal-nombre" id="contenedor-modal-nombre">
+        <div class="modal-nombre" id="modal-nombre">
+                <input type="text" id="name-input" name="name-input" placeholder="Ingresa tu nombre"  maxlength="20">
+                <button id="btn-guardar">Entrar</button>
+        </div>
+    </div>
+   
+
     <!-- Aquí se insertarán los mensajes -->
     <div id="contenedor-chats" class="content">
         <template id="tpl-recibido">
@@ -24,9 +32,9 @@
     </div>
 
     <!-- Form para enviar mensajes -->
-    <div class="send_message">
-        <form action="">
-            <input type="text" placeholder="Escribe aquí...">
+    <div class="send_message" >
+        <form action="" id="form-mensaje">
+            <input type="text" placeholder="Escribe aquí..." id="input-mensaje">
             <button type="submit">Send</button>
         </form>
     </div>
