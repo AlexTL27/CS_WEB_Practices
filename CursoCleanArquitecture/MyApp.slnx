@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="D:/Prg/CS_WEB_Practices/CursoCleanArquitecture/Application/Application.csproj" />
+  <Project Path="D:/Prg/CS_WEB_Practices/CursoCleanArquitecture/Data/Data.csproj" Id="469c0d1d-a249-4e5c-9086-9a7016a60957" />
+  <Project Path="D:/Prg/CS_WEB_Practices/CursoCleanArquitecture/Domain/Domain.csproj" />
+  <Project Path="WebApi/WebApi.csproj" Id="00e7946c-a535-4185-9396-329385649162" />
+</Solution>
