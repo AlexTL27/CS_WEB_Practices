@@ -1,4 +1,5 @@
-﻿using Application.UseCases.Persons;
+﻿using Application.DTOs.Persons;
+using Application.UseCases.Persons;
 
 namespace WebApi.Endpoints
 {
@@ -25,6 +26,33 @@ namespace WebApi.Endpoints
             .WithSummary("Obtener una persona por su Id")
             .Produces(StatusCodes.Status200OK)
             .Produces(StatusCodes.Status404NotFound);
+
+
+            group.MapPost("/", async (CreatePersonDto dto, CreatePersonUseCase useCase) =>
+            {
+                try
+                {
+                    var person = await useCase.ExecuteAsync(dto);
+                    return Results.Created($"api/persons/{person.Id}",person);
+                }
+                catch (InvalidOperationException ex)
+                {
+                    return Results.BadRequest(new { error = ex.Message });
+                }
+                catch (ArgumentException ex) 
+                {
+                    return Results.BadRequest(new { error = ex.Message });
+                }
+                catch (Exception ex)
+                {
+                    return Results.InternalServerError( ex.Message);
+                }
+            }).WithName("CreatePerson")
+            .WithSummary("Crear una nueva persona")
+            .Produces(StatusCodes.Status201Created)
+            .Produces(StatusCodes.Status400BadRequest)
+            .Produces(StatusCodes.Status500InternalServerError);
+            
         }
     }
 }

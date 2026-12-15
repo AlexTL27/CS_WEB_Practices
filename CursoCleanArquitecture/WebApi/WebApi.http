@@ -1,6 +1,17 @@
 @WebApi_HostAddress = http://localhost:5207
 
-GET {{WebApi_HostAddress}}/api/persons/00000000-0000-0000-000000000000
+GET {{WebApi_HostAddress}}/api/persons/3572c5ce-70a8-411e-bd7e-acb16bb0f079
 Accept: application/json
 
 ###
+
+POST {{WebApi_HostAddress}}/api/persons
+Content-Type: application/json
+
+{
+  "code": "ABC123",
+  "firstName": "Juan",
+  "lastName": "Lopez",
+  "email": "Juan.Perez@hola.com",
+  "phoneNumber": "1234567890"
+}
