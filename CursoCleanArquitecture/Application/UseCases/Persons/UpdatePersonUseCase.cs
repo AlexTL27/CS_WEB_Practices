@@ -17,11 +17,11 @@ namespace Application.UseCases.Persons
 
         public async Task<PersonEntity> ExecuteAsync(UpdatePersonDto dto)
         {
-           var person = await _repository.GetByIdAsync(dto.id);
+           var person = await _repository.GetByIdAsync(dto.Id);
 
             if (person == null) 
             {
-                throw new InvalidOperationException($"No se encontró un usuario con el ID {dto.id}");
+                throw new InvalidOperationException($"No se encontró un usuario con el ID {dto.Id}");
             }
 
             person.UpdatePersonalInfo(

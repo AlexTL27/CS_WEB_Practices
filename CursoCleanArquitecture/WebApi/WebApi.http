@@ -9,9 +9,39 @@ POST {{WebApi_HostAddress}}/api/persons
 Content-Type: application/json
 
 {
-  "code": "ABC123",
-  "firstName": "Juan",
-  "lastName": "Lopez",
-  "email": "Juan.Perez@hola.com",
+  "code": "HFN345",
+  "firstName": "Ana",
+  "lastName": "Martinez",
+  "email": "Ana@hola.com",
   "phoneNumber": "1234567890"
 }
+
+###
+
+GET {{WebApi_HostAddress}}/api/persons
+Accept: application/json
+
+
+###
+
+PUT {{WebApi_HostAddress}}/api/persons/eba8f31e-3a11-4da1-9b5a-a116e4635f0a
+Content-Type: application/json
+
+{ 
+    "id": "eba8031e-3a11-4da1-9b5a-a116e4635f0a",
+    "firstName": "Juan",
+    "lastName": "Lopez",
+    "email": "juan.perez@hola.com",
+    "phoneNumber": "1234567890"
+}
+
+
+
+###
+
+
+DELETE {{WebApi_HostAddress}}/api/persons/eba8f31e-3a11-4da1-9b5a-a116e4635f0a
+
+###
+GET {{WebApi_HostAddress}}/api/persons/code/ABC123
+Accept: application/json
