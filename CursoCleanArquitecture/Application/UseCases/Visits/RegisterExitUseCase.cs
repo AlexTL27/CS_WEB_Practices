@@ -24,17 +24,17 @@ namespace Application.UseCases.Visits
         {
             VisitEntity? visit;
 
-            if (dto.visitId.HasValue)
+            if (dto.VisitId.HasValue)
             {
-                visit = await _repository.GetByIdAsync(dto.visitId.Value);
+                visit = await _repository.GetByIdAsync(dto.VisitId.Value);
 
                 if(visit == null)
                 {
                     throw new InvalidOperationException("No se encontró la visita especificada.");
                 }
-                else if (!string.IsNullOrWhiteSpace(dto.code))
+                else if (!string.IsNullOrWhiteSpace(dto.Code))
                 {
-                    visit = await _visitRepository.GetActiveVisitByPersonCodeAsync(dto.code);
+                    visit = await _visitRepository.GetActiveVisitByPersonCodeAsync(dto.Code);
 
                     if(visit == null)
                     {

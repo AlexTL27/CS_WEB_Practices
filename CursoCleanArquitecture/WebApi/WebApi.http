@@ -77,3 +77,14 @@ Accept: application/json
 ###
 Get {{WebApi_HostAddress}}/api/visits/person/2473d568-ff91-4d2e-a9ab-aef5fba23294
 Accept: application/json
+
+
+###
+POST {{WebApi_HostAddress}}/api/visits/exit/
+Content-Type: application/json
+
+{
+  "visitId": "3360cf3b-0daf-4609-a66d-1c91342767d7",
+  "code": "HFN345",
+  "exitTime": null
+}

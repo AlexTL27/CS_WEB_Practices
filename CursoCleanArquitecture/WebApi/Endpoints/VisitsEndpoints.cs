@@ -87,6 +87,31 @@ namespace WebApi.Endpoints
             .Produces(StatusCodes.Status500InternalServerError);
 
 
+            group.MapPost("/exit", async (RegisterExitDto dto, RegisterExitUseCase useCase) =>
+            {
+                try
+                {
+                    var visit = await useCase.ExecuteAsync(dto);
+                    return Results.Ok(visit);
+                }
+                catch (InvalidOperationException ex)
+                {
+                    return Results.BadRequest(new { error = ex.Message });
+                }
+                catch (ArgumentException ex)
+                {
+                    return Results.BadRequest(new { error = ex.Message });
+                }
+                catch (Exception ex)
+                {
+                    return Results.BadRequest(new { error = ex.Message });
+                }
+            }).WithName("RegisterExit")
+            .WithSummary("Registrar salida de una persona")
+            .Produces(StatusCodes.Status200OK)
+            .Produces(StatusCodes.Status400BadRequest)
+            .Produces(StatusCodes.Status500InternalServerError);
+
         }
 
 
