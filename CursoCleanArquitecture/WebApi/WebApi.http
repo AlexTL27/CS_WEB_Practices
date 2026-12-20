@@ -9,10 +9,10 @@ POST {{WebApi_HostAddress}}/api/persons
 Content-Type: application/json
 
 {
-  "code": "HFN345",
-  "firstName": "Ana",
-  "lastName": "Martinez",
-  "email": "Ana@hola.com",
+  "code": "ITJ645",
+  "firstName": "Juan",
+  "lastName": "Loz",
+  "email": "Juan@hola.com",
   "phoneNumber": "1234567890"
 }
 
@@ -44,4 +44,32 @@ DELETE {{WebApi_HostAddress}}/api/persons/eba8f31e-3a11-4da1-9b5a-a116e4635f0a
 
 ###
 GET {{WebApi_HostAddress}}/api/persons/code/ABC123
+Accept: application/json
+
+
+### Visit Endpoint
+GET {{WebApi_HostAddress}}/api/visits
+Accept: application/json
+
+###
+POST {{WebApi_HostAddress}}/api/visits/entry
+Content-Type: application/json
+
+{
+  "personGuid": "2473d568-ff91-4d2e-a9ab-aef5fba23294",
+  "entryTime": null
+}
+
+###
+POST {{WebApi_HostAddress}}/api/visits/entry
+Content-Type: application/json
+
+{
+  "code": "HFN345",
+  "entryTime": null
+}
+
+
+###
+Get {{WebApi_HostAddress}}/api/visits/active
 Accept: application/json

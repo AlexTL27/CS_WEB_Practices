@@ -140,7 +140,7 @@ namespace WebApi.Endpoints
             .WithSummary("Obtener a una persona por el código")
             .Produces(StatusCodes.Status200OK)
             .Produces(StatusCodes.Status404NotFound)
-            .Produces(StatusCodes.Status500InternalServerError); ;
+            .Produces(StatusCodes.Status500InternalServerError); 
         }
 
        

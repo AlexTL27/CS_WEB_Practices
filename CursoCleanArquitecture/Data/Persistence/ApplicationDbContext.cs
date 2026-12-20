@@ -16,6 +16,7 @@ namespace Data.Persistence
 
 
         public DbSet<PersonEntity> Persons { get; set; }
+        public DbSet<VisitEntity> Visits { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -65,6 +66,46 @@ namespace Data.Persistence
                      .HasDefaultValueSql("GETUTCDATE()");
 
             });
+
+            modelBuilder.Entity<VisitEntity>(entity =>
+            {
+                entity.ToTable("Visits");
+                entity.HasKey(e => e.Id);
+                entity.Property(e => e.Id)
+                    .IsRequired()
+                    .ValueGeneratedOnAdd();
+                entity.Property(e => e.PersonGuid)
+                    .IsRequired();
+
+                entity.Property(e => e.EntryTime)
+                    .IsRequired();
+                entity.Property(e => e.ExitTime)
+                    .IsRequired(false);
+
+                entity.Ignore(e => e.isActive); 
+                entity.Ignore(e => e.Duration);
+
+                entity.HasOne(e => e.Person)
+                    .WithMany()
+                    .HasForeignKey(e => e.PersonGuid)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasIndex(e => e.PersonGuid);
+                entity.HasIndex(e => e.EntryTime);
+                entity.HasIndex(e => new {e.PersonGuid, e.ExitTime});
+
+                entity.Property<DateTime>("CreateAt")
+                    .IsRequired()
+                    .HasDefaultValueSql("GETUTCDATE()");
+
+                entity.Property<DateTime>("UpdatedAt")
+                   .IsRequired()
+                   .HasDefaultValueSql("GETUTCDATE()");
+
+
+
+            });
+
         }
 
         public override Task<int> SaveChangesAsync(CancellationToken cancellation = default)
