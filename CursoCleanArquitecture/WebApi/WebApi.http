@@ -73,3 +73,7 @@ Content-Type: application/json
 ###
 Get {{WebApi_HostAddress}}/api/visits/active
 Accept: application/json
+
+###
+Get {{WebApi_HostAddress}}/api/visits/person/2473d568-ff91-4d2e-a9ab-aef5fba23294
+Accept: application/json

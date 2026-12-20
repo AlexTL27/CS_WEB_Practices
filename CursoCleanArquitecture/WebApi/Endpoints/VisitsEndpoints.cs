@@ -68,6 +68,25 @@ namespace WebApi.Endpoints
             .Produces(StatusCodes.Status200OK)
             .Produces(StatusCodes.Status500InternalServerError);
 
+
+
+            group.MapGet("/person/{personId:guid}", async (Guid personId,GetVisitsByPersonUseCase useCase) =>
+            {
+                try
+                {
+                    var visits = await useCase.ExecuteAsync(personId);
+                    return Results.Ok(visits);
+                }
+                catch (Exception ex)
+                {
+                    return Results.InternalServerError(ex.Message);
+                }
+            }).WithName("GetVisitsByPerson")
+            .WithSummary("Obtener Historial de visitas de una persona")
+            .Produces(StatusCodes.Status200OK)
+            .Produces(StatusCodes.Status500InternalServerError);
+
+
         }
 
 
