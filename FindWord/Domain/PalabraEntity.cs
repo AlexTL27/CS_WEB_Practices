@@ -10,7 +10,7 @@
         //Propiedad de navegación
         public bool EstaEncontrada => EncontradaPor.HasValue;
 
-        PalabraEntity(string valor)
+        public PalabraEntity(string valor)
         {
             if (String.IsNullOrEmpty(valor)) 
             {
@@ -33,6 +33,22 @@
                 throw new InvalidOperationException("La palabra ya fue encontrada.");
             }
             EncontradaPor = userId;
+        }
+
+        public static string Normalizar(string palabra)
+        {
+
+            if (string.IsNullOrWhiteSpace(palabra))
+            {
+                throw new ArgumentException("La palabra no puede estar vacía");
+            }
+            palabra = palabra.Trim().ToLower();
+
+            if (palabra.Length < 2)
+            {
+                throw new ArgumentException("No puedes enviar solo una letra");
+            }
+            return palabra;
         }
 
     }
