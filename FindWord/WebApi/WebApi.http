@@ -1,0 +1,17 @@
+@WebApi_HostAddress = http://localhost:5235
+
+###Reclamar Palabra
+POST {{WebApi_HostAddress}}/api/palabras/
+Content-Type: application/json
+
+{ 
+    "palabraRecibida": "Carro",
+    "encontradaPor": 2
+}
+
+###Crear Usuario
+POST {{WebApi_HostAddress}}/api/users/
+Content-Type: application/json
+
+{ 
+}

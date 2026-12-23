@@ -6,7 +6,7 @@ namespace Domain.Abstractions
 {
     public interface IUsuarioRepository <TEntity> where TEntity : class 
     {
-        Task<TEntity> AddAsync(TEntity entidad);
+        TEntity Add(TEntity entidad);
 
         Task<int> SaveChangesAsync();
     }

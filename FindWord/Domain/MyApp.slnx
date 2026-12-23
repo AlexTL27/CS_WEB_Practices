@@ -1,3 +1,6 @@
 <Solution>
+  <Project Path="../Application/Application.csproj" Id="9672fe6e-c24d-4e07-b40a-1b13a54ccfdf" />
+  <Project Path="../Data/Data.csproj" Id="3c5b108d-bedd-4ba7-8e98-71f374acad9e" />
+  <Project Path="../WebApi/WebApi.csproj" Id="53ee7fc7-5362-4302-8c6f-f63cc74583e2" />
   <Project Path="Domain.csproj" />
 </Solution>

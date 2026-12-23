@@ -8,8 +8,10 @@ namespace Domain
     {
         public int Id { get; private set; }
 
-        public string? AccessCode { get; private set; }
-    
+        public string AccessCode { get; private set; } = string.Empty;
+
+        //Propiedad de navegacion
+        public ICollection<PalabraEntity> PalabrasReclamadas {  get; private set; } = new List<PalabraEntity>();
 
         private UsuarioEntity(){}
 

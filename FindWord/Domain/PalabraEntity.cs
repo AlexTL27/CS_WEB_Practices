@@ -8,7 +8,7 @@
         public int? EncontradaPor {  get; private set; }
 
         //Propiedad de navegación
-        public bool EstaEncontrada => EncontradaPor.HasValue;
+        public UsuarioEntity? ClaimedByUser { get; set; }
 
         public PalabraEntity(string valor)
         {
@@ -21,18 +21,19 @@
         }
 
         //Metodo para registrar que fue encontrada
-        public void RegistrarEncontrada(int userId)
+        public bool RegistrarEncontrada(int userId)
         {
             if(userId <= 0)
             {
-                throw new ArgumentException(nameof(userId));
+                throw new ArgumentException("Id Inválido");
             }
 
             if (EncontradaPor.HasValue)
             {
-                throw new InvalidOperationException("La palabra ya fue encontrada.");
+                return false;
             }
             EncontradaPor = userId;
+            return true;
         }
 
         public static string Normalizar(string palabra)

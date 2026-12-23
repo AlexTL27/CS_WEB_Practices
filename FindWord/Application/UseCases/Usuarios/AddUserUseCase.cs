@@ -6,7 +6,7 @@ using System.Text;
 
 namespace Application.UseCases.Usuarios
 {
-    internal class AddUserUseCase
+    public class AddUserUseCase
     {
         private readonly IUsuarioRepository<UsuarioEntity> _usuarioRepository;
 
@@ -21,7 +21,7 @@ namespace Application.UseCases.Usuarios
         {
             var user = UsuarioEntity.Create();
 
-            await _usuarioRepository.AddAsync(user);
+            _usuarioRepository.Add(user);
             await _usuarioRepository.SaveChangesAsync();
             return user.AccessCode;
         }
